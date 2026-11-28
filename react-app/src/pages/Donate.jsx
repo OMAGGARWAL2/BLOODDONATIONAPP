@@ -30,7 +30,7 @@ function Donate() {
     setLoading(true)
     try {
       // First try to fetch from MySQL database
-      const response = await fetch('http://localhost:5000/api/drives')
+      const response = await fetch('/api/drives')
       const data = await response.json()
       
       if (data.success && data.data.length > 0) {

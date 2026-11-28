@@ -80,7 +80,7 @@ function Home() {
     
     // Save to MySQL database
     try {
-      const response = await fetch('http://localhost:5000/api/drives', {
+      const response = await fetch('/api/drives', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

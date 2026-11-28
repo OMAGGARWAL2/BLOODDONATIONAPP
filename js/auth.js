@@ -1,5 +1,5 @@
 // Authentication Manager
-const AUTH_API = 'http://localhost:5000/api/auth';
+const AUTH_API = '/api/auth';
 
 
 document.addEventListener('DOMContentLoaded', function() {

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, dialog } = require('electron');
+const { app, BrowserWindow, dialog, session } = require('electron');
 const http = require('http');
 const { once } = require('events');
 const { startServer } = require('../backend/server');
@@ -36,6 +36,11 @@ async function ensureBackend() {
 
 async function createWindow() {
     await ensureBackend();
+
+    session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
+        const isLocalApp = webContents.getURL().startsWith(`http://localhost:${port}/`);
+        callback(permission === 'geolocation' && isLocalApp);
+    });
 
     mainWindow = new BrowserWindow({
         width: 1280,

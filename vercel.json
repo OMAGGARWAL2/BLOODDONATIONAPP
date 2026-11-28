@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "react-app": {
+      "root": "react-app",
+      "framework": "vite"
+    },
+    "donate-react": {
+      "root": "react/donate-react",
+      "framework": "create-react-app"
+    },
+    "api": {
+      "root": "backend",
+      "framework": "express",
+      "entrypoint": "server.js"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "react-app"
+      }
+    }
+  ]
+}

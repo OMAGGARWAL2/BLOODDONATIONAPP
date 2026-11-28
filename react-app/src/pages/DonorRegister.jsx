@@ -41,7 +41,7 @@ function DonorRegister() {
   // Load blood drives from database for dropdown
   const loadBloodDrives = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/drives')
+      const response = await fetch('/api/drives')
       const data = await response.json()
       
       if (data.success && data.data.length > 0) {
@@ -78,7 +78,7 @@ function DonorRegister() {
 
     try {
       // Save to MySQL database
-      const response = await fetch('http://localhost:5000/api/donors', {
+      const response = await fetch('/api/donors', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
