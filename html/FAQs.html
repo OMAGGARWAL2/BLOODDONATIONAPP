@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQs - SaveLife</title>
+
+ 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  
+  <link rel="stylesheet" href="../css/donation.css">
+  <link rel="stylesheet" href="../css/faqs.css">
+
+  <link rel="icon" href="favicon1.ico">
+
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <span class="logoimg"><i class="fa-solid fa-heart"></i></span>
+        <span class="logotxt">SaveLife</span>
+      </div>
+      <div class="menu">
+        <ul>
+          <li><a href="donation.html">Home</a></li>
+          <li><a href="why-donate.html">Why Donate</a></li>
+          <li><a href="find-center.html">Find a Center</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="faqs.html" class="active">FAQs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="auth">
+        <button class="login"><a href="login.html" target="_blank">Login</a></button>
+        <button class="signup"><a href="sign.html" target="_blank">Sign Up</a></button>
+        <i class="fas fa-bars" style="cursor:pointer;" id="toggle-bnt"></i>
+      </div>
+    </nav>
+  </header>
+  
+ 
+  <section class="faqs-section">
+    <h2>Frequently Asked Questions</h2>
+    <p class="faq-intro">Here are some common questions and answers about blood donation and SaveLife.</p>
+
+    <div class="faq-container">
+
+      <!-- FAQ 1 -->
+      <div class="faq-item">
+        <button class="faq-question">
+          Who can donate blood
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>
+            <i class="fa-solid fa-volume-high speak-icon" onclick="speakText(this)"></i>
+            Anyone between the ages of 18–65, weighing at least 50 kg, and in good health can donate blood. Specific eligibility may vary depending on medical conditions.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="faq-item">
+        <button class="faq-question">
+          How often can I donate blood
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>
+            <i class="fa-solid fa-volume-high speak-icon" onclick="speakText(this)"></i>
+            You can donate whole blood every 3 months (90 days). Platelet and plasma donations may have shorter intervals.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="faq-item">
+        <button class="faq-question">
+          Is blood donation safe
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>
+            <i class="fa-solid fa-volume-high speak-icon" onclick="speakText(this)"></i>
+            Yes, blood donation is completely safe. A new sterile needle is used each time, and donors are carefully screened before donation.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="faq-item">
+        <button class="faq-question">
+          What should I do before donating
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>
+            <i class="fa-solid fa-volume-high speak-icon" onclick="speakText(this)"></i>
+            Eat a healthy meal, drink plenty of water and avoid alcohol before donating. Carry a valid ID when visiting the donation center.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 5 -->
+      <div class="faq-item">
+        <button class="faq-question">
+          What happens to my blood after donation
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>
+            <i class="fa-solid fa-volume-high speak-icon" onclick="speakText(this)"></i>
+            Your blood is tested, processed, and stored. It is then distributed to hospitals and patients in need, ensuring it reaches someone who requires it urgently.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+   
+    <div class="feedback-section">
+      <h3>Was this page helpful?</h3>
+
+      <div class="feedback-buttons">
+        <button class="fb-btn helpful" id="fb-yes">
+          <i class="fa-solid fa-thumbs-up"></i> Helpful
+        </button>
+        <button class="fb-btn not-helpful" id="fb-no">
+          <i class="fa-solid fa-thumbs-down"></i> Not Helpful
+        </button>
+      </div>
+
+      <p class="feedback-msg" id="feedback-msg"></p>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 SaveLife. All Rights Reserved.</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    /* FAQ Toggle */
+    const faqButtons = document.querySelectorAll(".faq-question");
+
+    faqButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const answer = btn.nextElementSibling;
+
+        btn.classList.toggle("active");
+
+        if (answer.style.maxHeight) {
+          answer.style.maxHeight = null;
+          answer.classList.remove("open");
+        } else {
+          answer.style.maxHeight = answer.scrollHeight + "px";
+          answer.classList.add("open");
+        }
+
+        const icon = btn.querySelector("i");
+        icon.classList.toggle("fa-rotate-180");
+      });
+    });
+
+    function speakText(icon) {
+      const text = icon.parentElement.innerText.trim();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 1;
+      utter.pitch = 1;
+      utter.volume = 1;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    }
+
+    /* ⭐ FEEDBACK LOGIC ⭐ */
+    const yesBtn = document.getElementById("fb-yes");
+    const noBtn = document.getElementById("fb-no");
+    const msg = document.getElementById("feedback-msg");
+
+    yesBtn.addEventListener("click", () => {
+      msg.style.display = "block";
+      msg.innerHTML = "Thanks for your feedback! ❤️";
+    });
+
+    noBtn.addEventListener("click", () => {
+      msg.style.display = "block";
+      msg.innerHTML = "We'll work to improve this page! 🙂";
+    });
+  </script>
+
+</body>
+</html>

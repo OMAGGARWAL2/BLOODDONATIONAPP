@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Sign Up • SaveLife</title>
+        <link rel="icon" href="/favicon1.ico">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+        <style>
+            :root { --red: #b91c1c; --muted: #6b7280; }
+            * { box-sizing: border-box; }
+            body { font-family: Inter, Segoe UI, Roboto, Arial, sans-serif; background: #f6f7f9; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+            .auth-card { width: 100%; max-width: 940px; background: #fff; border-radius: 14px; display: flex; overflow: hidden; border: 1px solid rgba(15,23,42,.03); box-shadow: 0 18px 60px rgba(15,23,42,.12), 0 6px 18px rgba(15,23,42,.06); }
+            .auth-left { flex: .95; background: linear-gradient(180deg, var(--red), #d43b3b); color: #fff; padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+            .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+            .brand .logo { width: 46px; height: 46px; border-radius: 10px; background: #fff; color: var(--red); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; }
+            .auth-left h1 { font-size: 28px; margin: 6px 0; line-height: 1.05; }
+            .auth-left p { color: rgba(255,255,255,.95); margin: 0; font-size: 15px; }
+            .auth-right { flex: 1.15; padding: 44px; }
+            .form-title { font-size: 22px; margin-bottom: 8px; color: #111; }
+            .form-sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+            form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+            .field { margin-bottom: 12px; }
+            label { display: block; font-size: 13px; color: #374151; margin-bottom: 6px; }
+            input { width: 100%; padding: 12px; border: 1px solid #e6e9ee; border-radius: 8px; font-size: 14px; background: #fff; }
+            input:focus { outline: none; border-color: var(--red); box-shadow: 0 8px 22px rgba(185,28,28,.10); }
+            .input-with-icon { position: relative; }
+            .input-with-icon input { padding-right: 44px; }
+            .input-with-icon .icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); cursor: pointer; }
+            .terms { display: flex; align-items: center; gap: 10px; }
+            .terms input { width: 16px; height: 16px; margin: 0; }
+            .terms label { margin: 0; color: var(--muted); }
+            .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; background: linear-gradient(180deg, var(--red), #d43b3b); color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(185,28,28,.18); }
+            .btn:disabled { cursor: wait; opacity: .75; }
+            .muted { color: var(--muted); font-size: 13px; }
+            .small { font-size: 12px; color: #9ca3af; }
+            .foot { margin-top: 12px; border-top: 1px solid #f1f3f5; padding-top: 14px; text-align: center; }
+            .error { display: none; margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; background: #fee2e2; color: #991b1b; font-size: 13px; }
+            @media (max-width: 900px) {
+                .auth-card { flex-direction: column; }
+                .auth-left { padding: 26px; }
+                .auth-right { padding: 26px; }
+                form .row { grid-template-columns: 1fr; }
+            }
+        </style>
+    </head>
+    <body>
+        <main class="auth-card">
+            <section class="auth-left">
+                <div class="brand">
+                    <div class="logo"><i class="fa-solid fa-heart"></i></div>
+                    <div>SaveLife</div>
+                </div>
+                <h1>Join our donor community</h1>
+                <p>Sign up to start hosting or joining blood drives and save lives.</p>
+            </section>
+
+            <section class="auth-right">
+                <div class="form-title">Create your account</div>
+                <div class="form-sub">It only takes a minute. We’ll never share your information.</div>
+                <div class="error" id="formError" role="alert"></div>
+
+                <form id="signupForm" novalidate>
+                    <div class="row">
+                        <div class="field">
+                            <label for="fullname">Full name</label>
+                            <input id="fullname" name="fullname" type="text" placeholder="John Doe" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="field input-with-icon">
+                            <label for="password">Password</label>
+                            <input id="password" name="password" type="password" placeholder="Create a strong password" autocomplete="new-password" minlength="6" required>
+                            <span class="icon" id="togglePassword" title="Show or hide password" role="button" tabindex="0">
+                                <i class="fa-regular fa-eye"></i>
+                            </span>
+                        </div>
+                        <div class="field">
+                            <label for="confirm">Confirm password</label>
+                            <input id="confirm" name="confirm" type="password" placeholder="Confirm password" autocomplete="new-password" required>
+                        </div>
+                    </div>
+
+                    <div class="field terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the terms and privacy policy</label>
+                    </div>
+
+                    <div class="field">
+                        <button class="btn" type="submit" id="submitBtn">
+                            <i class="fa-solid fa-user-plus" style="margin-right:8px"></i>
+                            Create account
+                        </button>
+                    </div>
+                </form>
+
+                <div class="foot">
+                    <div class="small">Already have an account? <a href="/login">Sign in</a></div>
+                </div>
+            </section>
+        </main>
+
+        <script>
+            const password = document.getElementById('password');
+            const togglePassword = document.getElementById('togglePassword');
+            const formError = document.getElementById('formError');
+
+            function togglePasswordVisibility() {
+                const showPassword = password.type === 'password';
+                password.type = showPassword ? 'text' : 'password';
+                togglePassword.innerHTML = showPassword
+                    ? '<i class="fa-regular fa-eye-slash"></i>'
+                    : '<i class="fa-regular fa-eye"></i>';
+            }
+
+            togglePassword.addEventListener('click', togglePasswordVisibility);
+            togglePassword.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    togglePasswordVisibility();
+                }
+            });
+
+            function showError(message) {
+                formError.textContent = message;
+                formError.style.display = 'block';
+            }
+
+            document.getElementById('signupForm').addEventListener('submit', async function(event) {
+                event.preventDefault();
+                formError.style.display = 'none';
+
+                const name = document.getElementById('fullname').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const confirm = document.getElementById('confirm').value;
+                const termsAccepted = document.getElementById('terms').checked;
+
+                if (!name || !email || !password.value || !confirm) {
+                    showError('Please complete all required fields.');
+                    return;
+                }
+                if (password.value.length < 6) {
+                    showError('Password must contain at least 6 characters.');
+                    return;
+                }
+                if (password.value !== confirm) {
+                    showError('Passwords do not match.');
+                    return;
+                }
+                if (!termsAccepted) {
+                    showError('Please accept the terms and privacy policy.');
+                    return;
+                }
+
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right:8px"></i>Creating...';
+
+                try {
+                    const response = await fetch('http://localhost:5000/api/auth/signup', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, email, password: password.value })
+                    });
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        showError(data.message || 'Signup failed. Please try again.');
+                        return;
+                    }
+
+                    localStorage.setItem('authToken', data.token);
+                    localStorage.setItem('userName', data.user.name);
+                    localStorage.setItem('userEmail', data.user.email);
+                    window.location.href = '/';
+                } catch (error) {
+                    console.error('Signup error:', error);
+                    showError('Connection error. Make sure the server is running.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-user-plus" style="margin-right:8px"></i>Create account';
+                }
+            });
+        </script>
+    </body>
+</html>

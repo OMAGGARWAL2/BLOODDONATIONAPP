@@ -1,0 +1,33 @@
+{
+  "name": "fee-ii",
+  "version": "1.0.0",
+  "description": "Second Year Frontend Project",
+  "homepage": "https://github.com/Chawlasimran006/Blood-Donation-And-Emergency-Portal#readme",
+  "bugs": {
+    "url": "https://github.com/Chawlasimran006/Blood-Donation-And-Emergency-Portal/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chawlasimran006/Blood-Donation-And-Emergency-Portal.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:web": "node backend/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.15.3",
+    "nodemailer": "^7.0.10",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

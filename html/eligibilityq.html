@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#a91624">
+    <title>Donation Readiness Quiz • SaveLife</title>
+    <link rel="icon" href="/favicon1.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        :root {
+            color-scheme: light;
+            --red: #a91624;
+            --red-dark: #7d111c;
+            --ink: #20232b;
+            --muted: #6b7280;
+            --line: #ececf1;
+            --surface: #fff;
+            --background: #f7f5f6;
+            --green: #18764a;
+        }
+        * { box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 8% 8%, rgba(245, 208, 211, .45), transparent 25rem),
+                var(--background);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+        a { color: inherit; }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 1.2rem 1.5rem;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: .7rem;
+            color: var(--red-dark);
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .brand-icon {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            border-radius: 13px;
+            color: #fff;
+            background: linear-gradient(145deg, #d33b48, var(--red-dark));
+            box-shadow: 0 7px 16px rgba(169, 22, 36, .2);
+        }
+        .top-links { display: flex; align-items: center; gap: .65rem; }
+        .top-links a {
+            padding: .65rem .9rem;
+            border-radius: 9px;
+            color: #4b5563;
+            font-size: .9rem;
+            font-weight: 650;
+            text-decoration: none;
+        }
+        .top-links a:hover { background: #fff; color: var(--red); }
+        .token-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .65rem .9rem;
+            border: 1px solid #f3d9a8;
+            border-radius: 999px;
+            color: #80530a;
+            background: #fff9eb;
+            font-size: .9rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .page { width: min(100% - 2rem, 940px); margin: 2rem auto 4rem; }
+        .intro { margin: 0 auto 1.8rem; text-align: center; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .45rem .8rem;
+            border: 1px solid #f0d7d9;
+            border-radius: 999px;
+            color: var(--red);
+            background: #fff;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+        }
+        .intro h1 { margin: .9rem 0 .55rem; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.045em; }
+        .intro p { max-width: 620px; margin: 0 auto; color: var(--muted); line-height: 1.65; }
+        .quiz-shell {
+            overflow: hidden;
+            border: 1px solid rgba(30, 30, 40, .06);
+            border-radius: 24px;
+            background: var(--surface);
+            box-shadow: 0 24px 70px rgba(53, 26, 31, .11);
+        }
+        .quiz-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.25rem 1.7rem;
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(110deg, #fff, #fff9f9);
+        }
+        .quiz-label { color: var(--muted); font-size: .88rem; font-weight: 700; }
+        .progress-count { color: var(--red-dark); font-size: .9rem; font-weight: 800; }
+        .progress-track { height: 7px; background: #f2e8e9; }
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: 0 999px 999px 0;
+            background: linear-gradient(90deg, #ed6670, var(--red-dark));
+            transition: width .3s ease;
+        }
+        .quiz-content { padding: clamp(1.35rem, 5vw, 3rem); }
+        .question-step { min-height: 365px; display: flex; flex-direction: column; }
+        .question-icon {
+            display: grid;
+            width: 54px;
+            height: 54px;
+            place-items: center;
+            border-radius: 17px;
+            color: var(--red);
+            background: #fff0f1;
+            font-size: 1.25rem;
+        }
+        .question-step h2 { max-width: 680px; margin: 1.3rem 0 .6rem; font-size: clamp(1.35rem, 3.4vw, 2rem); line-height: 1.3; }
+        .question-hint { margin: 0; color: var(--muted); line-height: 1.6; }
+        .answer-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 1.8rem; }
+        .answer-button {
+            min-height: 62px;
+            padding: .9rem 1rem;
+            border: 1.5px solid var(--line);
+            border-radius: 13px;
+            color: var(--ink);
+            background: #fff;
+            font: inherit;
+            font-weight: 750;
+            cursor: pointer;
+            transition: border-color .18s ease, background .18s ease, transform .18s ease;
+        }
+        .answer-button:hover { border-color: #e6a5aa; transform: translateY(-1px); }
+        .answer-button[aria-pressed="true"] { border-color: var(--red); color: var(--red-dark); background: #fff3f4; }
+        .answer-button:focus-visible, .action:focus-visible, .text-link:focus-visible {
+            outline: 3px solid rgba(185, 28, 28, .32);
+            outline-offset: 3px;
+        }
+        .quiz-error { min-height: 1.4rem; margin: .7rem 0 0; color: var(--red-dark); font-size: .9rem; }
+        .quiz-controls { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; padding-top: 1rem; }
+        .action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .55rem;
+            min-height: 48px;
+            padding: .75rem 1.1rem;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            font: inherit;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .action:disabled { opacity: .45; cursor: not-allowed; }
+        .action-primary { color: #fff; background: linear-gradient(135deg, #c82e3b, var(--red-dark)); box-shadow: 0 8px 18px rgba(169, 22, 36, .18); }
+        .action-secondary { border-color: var(--line); color: #555b66; background: #fff; }
+        .notice {
+            display: flex;
+            gap: .75rem;
+            align-items: flex-start;
+            margin-top: 1.25rem;
+            padding: 1rem 1.1rem;
+            border: 1px solid #e8e9ed;
+            border-radius: 13px;
+            color: #555b66;
+            background: #fafafb;
+            font-size: .86rem;
+            line-height: 1.55;
+        }
+        .notice i { margin-top: .15rem; color: #7b8491; }
+        .result { display: none; text-align: center; }
+        .result-icon {
+            display: grid;
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 1rem;
+            place-items: center;
+            border-radius: 24px;
+            color: var(--green);
+            background: #e9f7ef;
+            font-size: 1.8rem;
+        }
+        .result.needs-review .result-icon { color: #9a5a08; background: #fff4dc; }
+        .result h2 { margin: .5rem 0; font-size: clamp(1.45rem, 4vw, 2.1rem); }
+        .result-copy { max-width: 620px; margin: .5rem auto 1.3rem; color: var(--muted); line-height: 1.65; }
+        .reward-card {
+            max-width: 430px;
+            margin: 1.25rem auto 1.5rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid #f1dfb8;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #fffaf0, #fff4d8);
+        }
+        .reward-card strong { display: block; color: #82530a; font-size: 1.1rem; }
+        .reward-card span { display: block; margin-top: .25rem; color: #796b53; font-size: .88rem; }
+        .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+        .token-note { margin: 1.3rem 0 0; color: #858b95; font-size: .78rem; }
+        @media (max-width: 600px) {
+            .topbar { flex-wrap: wrap; padding: 1rem; }
+            .top-links { order: 3; width: 100%; justify-content: center; }
+            .page { width: min(100% - 1rem, 940px); margin-top: 1rem; }
+            .quiz-shell { border-radius: 18px; }
+            .quiz-banner { padding: 1rem 1.15rem; }
+            .question-step { min-height: 410px; }
+            .answer-options { grid-template-columns: 1fr; gap: .65rem; }
+            .answer-button { min-height: 54px; }
+            .quiz-controls .action { padding-inline: .8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/html/donation.html">
+            <span class="brand-icon"><i class="fa-solid fa-heart"></i></span>
+            <span>SaveLife</span>
+        </a>
+        <nav class="top-links" aria-label="Main navigation">
+            <a href="/html/donation.html">Home</a>
+            <a href="/html/find-center.html">Find a Center</a>
+            <a href="/login">Sign in</a>
+        </nav>
+        <div class="token-pill" aria-live="polite">
+            <i class="fa-solid fa-coins"></i>
+            <span><span id="tokenBalance">0</span> tokens</span>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="intro">
+            <span class="eyebrow"><i class="fa-solid fa-heart-pulse"></i> Donor readiness</span>
+            <h1>Could you donate today?</h1>
+            <p>Answer a few quick questions to learn whether you may be ready for a donation-center screening. Completing the quiz earns tokens, whatever your answers.</p>
+        </section>
+
+        <section class="quiz-shell" aria-label="Blood donation readiness quiz">
+            <div class="quiz-banner" id="quizBanner">
+                <span class="quiz-label"><i class="fa-solid fa-list-check"></i> Quick readiness check</span>
+                <span class="progress-count" id="progressCount">Question 1 of 6</span>
+            </div>
+            <div class="progress-track" id="progressTrack">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="quiz-content">
+                <section class="question-step" id="questionStep" aria-live="polite">
+                    <div class="question-icon"><i class="fa-solid fa-clipboard-question"></i></div>
+                    <h2 id="questionText"></h2>
+                    <p class="question-hint" id="questionHint"></p>
+                    <div class="answer-options" role="group" aria-label="Choose yes or no">
+                        <button class="answer-button" type="button" data-answer="yes" aria-pressed="false">Yes</button>
+                        <button class="answer-button" type="button" data-answer="no" aria-pressed="false">No</button>
+                    </div>
+                    <p class="quiz-error" id="quizError" role="alert"></p>
+                    <div class="quiz-controls">
+                        <button class="action action-secondary" id="previousButton" type="button" disabled>
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                        <button class="action action-primary" id="nextButton" type="button">
+                            Next <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="result" id="quizResult" aria-live="polite">
+                    <div class="result-icon"><i class="fa-solid fa-heart-circle-check"></i></div>
+                    <h2 id="resultTitle"></h2>
+                    <p class="result-copy" id="resultCopy"></p>
+                    <div class="reward-card">
+                        <strong id="rewardTitle"></strong>
+                        <span id="rewardCopy"></span>
+                    </div>
+                    <div class="result-actions">
+                        <a class="action action-primary" href="/html/find-center.html">
+                            <i class="fa-solid fa-map-location-dot"></i> Find a donation center
+                        </a>
+                        <button class="action action-secondary" id="restartButton" type="button">
+                            <i class="fa-solid fa-rotate-right"></i> Retake quiz
+                        </button>
+                    </div>
+                    <div class="notice">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <span>This is general information, not medical advice or a decision about eligibility. Rules differ by location and personal health. A donation professional will make the final decision.</span>
+                    </div>
+                    <p class="token-note">Tokens are saved in this browser and are awarded for completion, not for any particular answer.</p>
+                </section>
+
+                <div class="notice" id="quizNotice">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>This short quiz is only a starting point. If you are unsure about an answer, check with your local blood service before donating.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function() {
+            const rewardAmount = 25;
+            const rewardCooldown = 24 * 60 * 60 * 1000;
+            const tokenKey = 'saveLifeTokens';
+            const rewardKey = 'eligibilityQuizRewardAt';
+            const questions = [
+                {
+                    prompt: 'Do you meet the minimum age and weight requirements set by your local blood service?',
+                    hint: 'Age and weight rules vary by country and donation type.',
+                    safeAnswer: 'yes'
+                },
+                {
+                    prompt: 'Are you feeling well today, without a fever or symptoms of an active infection?',
+                    hint: 'If you are currently unwell, wait and check with a donation professional.',
+                    safeAnswer: 'yes'
+                },
+                {
+                    prompt: 'If you donated recently, have you waited the interval required by your local blood service?',
+                    hint: 'Donation intervals vary based on the type of donation and your location.',
+                    safeAnswer: 'yes'
+                },
+                {
+                    prompt: 'Have you had a recent illness, procedure, tattoo, piercing, or travel that may need a deferral review?',
+                    hint: 'A donation professional can confirm whether a waiting period applies.',
+                    safeAnswer: 'no'
+                },
+                {
+                    prompt: 'Are you taking a medication or managing a health condition that may affect donation?',
+                    hint: 'Do not stop or change prescribed medication for a donation.',
+                    safeAnswer: 'no'
+                },
+                {
+                    prompt: 'Has a healthcare professional or blood service asked you to delay or avoid donating?',
+                    hint: 'Follow any guidance you have already been given.',
+                    safeAnswer: 'no'
+                }
+            ];
+            let currentQuestion = 0;
+            const answers = [];
+
+            const questionStep = document.getElementById('questionStep');
+            const resultPanel = document.getElementById('quizResult');
+            const questionText = document.getElementById('questionText');
+            const questionHint = document.getElementById('questionHint');
+            const progressCount = document.getElementById('progressCount');
+            const progressFill = document.getElementById('progressFill');
+            const quizError = document.getElementById('quizError');
+            const previousButton = document.getElementById('previousButton');
+            const nextButton = document.getElementById('nextButton');
+            const answerButtons = Array.from(document.querySelectorAll('[data-answer]'));
+            const tokenBalance = document.getElementById('tokenBalance');
+
+            function getTokenBalance() {
+                const balance = Number.parseInt(localStorage.getItem(tokenKey) || '0', 10);
+                return Number.isFinite(balance) && balance >= 0 ? balance : 0;
+            }
+
+            function renderQuestion() {
+                const question = questions[currentQuestion];
+                questionText.textContent = question.prompt;
+                questionHint.textContent = question.hint;
+                progressCount.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+                progressFill.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+                previousButton.disabled = currentQuestion === 0;
+                nextButton.innerHTML = currentQuestion === questions.length - 1
+                    ? 'Finish quiz <i class="fa-solid fa-check"></i>'
+                    : 'Next <i class="fa-solid fa-arrow-right"></i>';
+                quizError.textContent = '';
+                answerButtons.forEach(button => {
+                    button.setAttribute('aria-pressed', String(answers[currentQuestion] === button.dataset.answer));
+                });
+            }
+
+            function finishQuiz() {
+                const needsReview = questions.some((question, index) => answers[index] !== question.safeAnswer);
+                const resultTitle = document.getElementById('resultTitle');
+                const resultCopy = document.getElementById('resultCopy');
+                const rewardTitle = document.getElementById('rewardTitle');
+                const rewardCopy = document.getElementById('rewardCopy');
+                const now = Date.now();
+                const lastReward = Number(localStorage.getItem(rewardKey) || '0');
+                let earnedTokens = 0;
+
+                if (!Number.isFinite(lastReward) || now - lastReward >= rewardCooldown) {
+                    earnedTokens = rewardAmount;
+                    localStorage.setItem(tokenKey, String(getTokenBalance() + earnedTokens));
+                    localStorage.setItem(rewardKey, String(now));
+                }
+
+                resultPanel.classList.toggle('needs-review', needsReview);
+                resultPanel.querySelector('.result-icon').innerHTML = needsReview
+                    ? '<i class="fa-solid fa-circle-exclamation"></i>'
+                    : '<i class="fa-solid fa-heart-circle-check"></i>';
+                resultTitle.textContent = needsReview
+                    ? 'Please check with a donation professional'
+                    : 'You may be ready for a center screening';
+                resultCopy.textContent = needsReview
+                    ? 'One or more answers may need an individual review. Contact your local blood service before planning a donation.'
+                    : 'Your answers did not raise a basic concern in this short quiz. A center still needs to confirm your eligibility.';
+                rewardTitle.textContent = earnedTokens
+                    ? `+${earnedTokens} tokens earned!`
+                    : 'Quiz complete!';
+                rewardCopy.textContent = earnedTokens
+                    ? 'Thanks for taking a moment to check your readiness.'
+                    : 'You can earn quiz tokens again after 24 hours.';
+                tokenBalance.textContent = getTokenBalance();
+
+                questionStep.style.display = 'none';
+                document.getElementById('quizBanner').style.display = 'none';
+                document.getElementById('progressTrack').style.display = 'none';
+                document.getElementById('quizNotice').style.display = 'none';
+                resultPanel.style.display = 'block';
+            }
+
+            answerButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    answers[currentQuestion] = button.dataset.answer;
+                    answerButtons.forEach(option => {
+                        option.setAttribute('aria-pressed', String(option === button));
+                    });
+                    quizError.textContent = '';
+                });
+            });
+
+            previousButton.addEventListener('click', function() {
+                if (currentQuestion > 0) {
+                    currentQuestion -= 1;
+                    renderQuestion();
+                }
+            });
+
+            nextButton.addEventListener('click', function() {
+                if (!answers[currentQuestion]) {
+                    quizError.textContent = 'Choose Yes or No before continuing.';
+                    return;
+                }
+                if (currentQuestion === questions.length - 1) {
+                    finishQuiz();
+                    return;
+                }
+                currentQuestion += 1;
+                renderQuestion();
+            });
+
+            document.getElementById('restartButton').addEventListener('click', function() {
+                currentQuestion = 0;
+                answers.length = 0;
+                resultPanel.style.display = 'none';
+                resultPanel.classList.remove('needs-review');
+                questionStep.style.display = 'flex';
+                document.getElementById('quizBanner').style.display = 'flex';
+                document.getElementById('progressTrack').style.display = 'block';
+                document.getElementById('quizNotice').style.display = 'flex';
+                renderQuestion();
+            });
+
+            tokenBalance.textContent = getTokenBalance();
+            renderQuestion();
+        })();
+    </script>
+</body>
+</html>

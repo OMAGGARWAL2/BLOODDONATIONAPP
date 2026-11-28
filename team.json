@@ -1,0 +1,23 @@
+
+[
+  {
+    "name": "Ritika Jindal",
+    "role": "Team Member",
+    "image": "../ritika.jpeg"
+  },
+  {
+    "name": "Simran",
+    "role": "Team Member",
+    "image": "../simran.jpeg"
+  },
+  {
+    "name": "Rohan Bisht",
+    "role": "Team Member",
+    "image": "../rohan.jpeg"
+  },
+  {
+    "name": "Reyan Ansari",
+    "role": "Team Member",
+    "image": "../reyan.jpeg"
+  }
+]

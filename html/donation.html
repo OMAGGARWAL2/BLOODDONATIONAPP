@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/donation.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="icon" href="../favicon1.ico">
+  <title>SaveLife</title>
+</head>  
+<body>
+  <nav class="navbar">
+    <div class="logo">  
+      <span class="logoimg">
+        <i class="fa-solid fa-heart"></i> 
+      </span>
+      <span class="logotxt">SaveLife</span>
+    </div>
+    <div class="menu">
+        <ul>
+            <li><a href="donation.html">Home</a></li>
+            <li><a href="why-donate.html">Why Donate</a></li>
+            <li><a href="find-center.html">Find a Center</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="faqs.html">FAQs</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </div>
+    <div class="auth">
+  <button class="login"><a href="/login">Login</a></button>
+  <button class="signup"><a href="/signup">Sign Up</a></button>
+        <i class="fas fa-bars" style="cursor:pointer ;" id="toggle-bnt"></i>
+    </div>
+  </nav>
+  <main>
+    <div class="container">
+      <div class="home">
+        <h1>Donate Blood,<span class="homeh1">Save Lives</span></h1>
+        <p>Every donation can save up to 3 lives. Join our community <br>of heroes and make a difference in your community<br> today.</p>
+         <button class="Donate"><a href="donate.html">Donate Now  <i class="fa-solid fa-heart" style="color: rgb(255, 255, 255);"></i></a></button>
+    </div>
+    <div class="images">
+        
+    </div>
+</div>
+<div class="quickaction">
+   <div class="quickdata">
+      <h1>Quick Action</h1>
+      <p>Get started with these simple steps</p>
+   </div>
+   <div class="quickbox">
+      <a class="location" id="center" href="/html/find-center.html">
+        <i class="fa-solid fa-location-dot"></i>
+        <h4>Find a Donation Center</h4>
+        <p>Locate nearby blood donation centers</p> 
+      </a>
+      <div class="location" id="drive">
+         <i class="fa-regular fa-user" style="color: rgb(22,162,73);"></i>
+        <h4>Host a Blood Drive</h4>
+        <p>Organize a drive in your community</p>
+      </div>
+      <a class="location" id="eligibility" href="/html/eligibilityq.html">
+         <i class="fa-solid fa-calendar-check"></i>
+        <h4>Eligibility Quiz</h4>
+        <p>Check your readiness and earn tokens</p>
+      </a>
+  <!-- Schedule Appointment card removed as requested -->
+   </div>
+</div>
+<!-- Modal for Host a Blood Drive -->
+<div id="drive-modal" class="modal" aria-hidden="true">
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-content" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close>&times;</button>
+    <div class="form-top">
+      <div class="icon-circle"><i class="fa-solid fa-people-group"></i></div>
+      <div>
+        <h2 class="small">Host a Blood Drive</h2>
+        <p style="margin:0;color:#666;font-size:13px">Fill out the form below to organize a blood drive in your community</p>
+      </div>
+    </div>
+    <form id="host-drive-form">
+      <label>Organization Name<input type="text" name="orgName" required placeholder="Your organization name"></label>
+      <label>Contact Person<input type="text" name="contactPerson" placeholder="Contact person name"></label>
+      <div class="row">
+        <label>Email<input type="email" name="email" placeholder="email@example.com"></label>
+        <label>Phone Number<input type="tel" name="phone" placeholder="1234567890"></label>
+      </div>
+      <label>Address<input type="text" name="address" placeholder="Street address"></label>
+      <div class="row">
+        <label>City<input type="text" name="city" placeholder="City name"></label>
+        <label>Date<input type="date" name="date"></label>
+      </div>
+      <div class="row">
+        <label>Time<input type="time" name="time"></label>
+        <label>Expected Number<input type="number" name="expected" min="1" placeholder="Expected donors"></label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- Toast notification -->
+<div id="toast" class="toast" aria-live="polite"></div>
+
+<!-- drives are shown on drive.html; list removed from home page -->
+<div class="procedure">
+    <h1>How It Works</h1>
+    <p>Get started with these simple steps</p>
+     <div class="pro1">
+      <div class="proimg">
+        
+    </div>
+     </div>
+</div>
+
+    <section class="impact">
+      <div class="impdata">
+        <h1>Our Impact</h1>
+        <p>Together, we're making a real difference in our community</p>
+      </div>
+      <div class="stats">
+
+        <div class="stat-card">
+          <div class="stat-icon" style="color: #d9534f;">
+            ❤️
+          </div>
+          <div class="stat-number">3</div>
+          <div class="stat-title">Lives Saved</div>
+          <div class="stat-desc">per donation</div>
+        </div>
+
+
+        <div class="stat-card">
+          <div class="stat-icon" style="color: #28a745;">
+            👥
+          </div>
+          <div class="stat-number">10,000+</div>
+          <div class="stat-title">Active Donors</div>
+          <div class="stat-desc">in our community</div>
+        </div>
+
+
+        <div class="stat-card">
+          <div class="stat-icon" style="color: #d9534f;">
+            📅
+          </div>
+          <div class="stat-number">56</div>
+          <div class="stat-title">Days</div>
+          <div class="stat-desc">between donations</div>
+        </div>
+
+
+        <div class="stat-card">
+          <div class="stat-icon" style="color: #d9534f;">
+            🏅
+          </div>
+          <div class="stat-number">95%</div>
+          <div class="stat-title">Success Rate</div>
+          <div class="stat-desc">patient recovery</div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <section class="cta-section parallax-section" data-speed="0.2">
+      <div class="cta-card">
+        <h2>Ready to join our community of heroes?</h2>
+        <p>Your donation could be the difference between life and death for someone in need.</p>
+        <div class="cta-buttons">
+          <a href="donate.html" class="btn btn-primary">Donate Today</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+
+      <div class="footer-column">
+        <h3 class="footer-logo"><span class="logo-icon">❤️</span> SaveLife</h3>
+        <p>
+          Connecting generous donors with those in need.
+          Together, we save lives one donation at a time.
+        </p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="donation.html">Home</a></li>
+          <li><a href="why-donate.html">Why Donate</a></li>
+          <li><a href="/html/find-center.html">Find a Center</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+
+      <div class="footer-column">
+        <h4>Donor Resources</h4>
+        <ul>
+          <li><a href="/html/eligibilityq.html">Eligibility Quiz</a></li>
+          <li><a href="donation.html">Donation Process</a></li>
+          <li><a href="faqs.html">Health & Safety</a></li>
+          <li><a href="about.html">After Donation</a></li>
+          <li><a href="donate.html">Donor Portal</a></li>
+          <li><a href="donate.html">Blood Types</a></li>
+        </ul>
+      </div>
+
+
+      <div class="footer-column">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-phone-alt"></i> 1-800-SAVELIFE</p>
+        <p><i class="fas fa-envelope"></i> info@savelife.org</p>
+        <p><i class="fas fa-map-marker-alt"></i>
+          123 Healthcare Blvd<br>
+          Medical District<br>
+          City, State 12345
+        </p>
+      </div>
+    </div>
+    <hr>
+    <p class="footer-bottom">© 2025 SaveLife. All rights reserved.</p>
+  </footer>
+
+  <!-- Chatbot Widget -->
+  <div id="chatbot-container">
+    <button id="chatbot-toggle" aria-label="Toggle chatbot">
+      <i class="fa-solid fa-comment-dots"></i>
+    </button>
+    
+    <div id="chatbot-window" class="chatbot-hidden">
+      <div class="chatbot-header">
+        <div class="chatbot-title">
+          <i class="fa-solid fa-robot"></i>
+          <span>SaveLife Assistant</span>
+        </div>
+        <button id="chatbot-close" aria-label="Close chat">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      
+      <div id="chatbot-messages" class="chatbot-messages">
+        <div class="message bot-message">
+          <div class="message-avatar">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="message-content">
+            Hello! I'm your SaveLife assistant. How can I help you today?
+          </div>
+        </div>
+      </div>
+      
+      <div class="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Type your message..." autocomplete="off">
+        <button id="chatbot-send" aria-label="Send message">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/donation.js"></script>
+  <script src="../js/chatbot.js"></script>
+  <script src="../js/parallax.js"></script>
+</body>
+
+</html>
