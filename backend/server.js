@@ -50,11 +50,22 @@ const authMiddleware = (req, res, next) => {
 // Sign Up Route
 app.post('/api/auth/signup', async (req, res) => {
     try {
-        console.log('➡️  /api/auth/signup body:', req.body);
-        const { name, email, password } = req.body;
+        const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+        const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+        const password = typeof req.body?.password === 'string' ? req.body.password : '';
+
+        if (name.length < 2 || name.length > 255) {
+            return res.status(400).json({ message: 'Please enter a name between 2 and 255 characters.' });
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 255) {
+            return res.status(400).json({ message: 'Please enter a valid email address.' });
+        }
+        if (password.length < 6 || password.length > 72) {
+            return res.status(400).json({ message: 'Password must be between 6 and 72 characters.' });
+        }
         
         // Check if user already exists
-        const [existingUsers] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+        const [existingUsers] = await db.query('SELECT id FROM users WHERE email = ?', [email]);
         if (existingUsers.length > 0) {
             return res.status(400).json({ message: 'User already exists with this email' });
         }
@@ -79,15 +90,22 @@ app.post('/api/auth/signup', async (req, res) => {
             user: { id: userId, name: name, email: email }
         });
     } catch (error) {
-        console.error('❌ Error in /api/auth/signup:', error);
-        res.status(500).json({ message: 'Error creating user', error: error.message });
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({ message: 'An account with this email already exists.' });
+        }
+        console.error('Error in /api/auth/signup:', error.message);
+        res.status(500).json({ message: 'Could not create your account right now. Please try again.' });
     }
 });
 
 // Login Route
 app.post('/api/auth/login', async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+        const password = typeof req.body?.password === 'string' ? req.body.password : '';
+        if (!email || !password) {
+            return res.status(400).json({ message: 'Please enter your email and password.' });
+        }
         
         // Find user
         const [users] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
@@ -112,7 +130,8 @@ app.post('/api/auth/login', async (req, res) => {
             user: { id: user.id, name: user.name, email: user.email }
         });
     } catch (error) {
-        res.status(500).json({ message: 'Error logging in', error: error.message });
+        console.error('Error in /api/auth/login:', error.message);
+        res.status(500).json({ message: 'Could not log you in right now. Please try again.' });
     }
 });
 
