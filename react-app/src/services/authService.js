@@ -1,26 +1,48 @@
 import axios from 'axios'
 
+// Relative path works both locally (vite proxies /api -> :5000) and on
+// Vercel (/api is rewritten to the api service). Never hardcode localhost.
 const API_URL = '/api/auth'
+
+function saveSession(data) {
+  if (!data?.token || !data?.user) {
+    throw new Error('The server returned an incomplete sign-in response. Please try again.')
+  }
+  localStorage.setItem('authToken', data.token)
+  localStorage.setItem('userName', data.user.name)
+  localStorage.setItem('userEmail', data.user.email)
+  return data
+}
+
+function getAuthError(error, action) {
+  if (error.response?.data?.message) return error.response.data.message
+  if (error.code === 'ERR_NETWORK') {
+    return `Cannot reach the sign-in server at ${API_URL}. Start the backend on port 5000 and try again.`
+  }
+  return error.message || `${action} failed. Please try again.`
+}
 
 const authService = {
   async signup(name, email, password) {
-    const response = await axios.post(`${API_URL}/signup`, { name, email, password })
-    if (response.data.token) {
-      localStorage.setItem('authToken', response.data.token)
-      localStorage.setItem('userName', response.data.user.name)
-      localStorage.setItem('userEmail', response.data.user.email)
+    try {
+      const response = await axios.post(`${API_URL}/signup`, {
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        password
+      })
+      return saveSession(response.data)
+    } catch (error) {
+      throw new Error(getAuthError(error, 'Signup'))
     }
-    return response.data
   },
 
   async login(email, password) {
-    const response = await axios.post(`${API_URL}/login`, { email, password })
-    if (response.data.token) {
-      localStorage.setItem('authToken', response.data.token)
-      localStorage.setItem('userName', response.data.user.name)
-      localStorage.setItem('userEmail', response.data.user.email)
+    try {
+      const response = await axios.post(`${API_URL}/login`, { email: email.trim().toLowerCase(), password })
+      return saveSession(response.data)
+    } catch (error) {
+      throw new Error(getAuthError(error, 'Login'))
     }
-    return response.data
   },
 
   async verifyToken(token) {

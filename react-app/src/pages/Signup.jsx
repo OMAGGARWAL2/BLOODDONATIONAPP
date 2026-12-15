@@ -17,8 +17,17 @@ function Signup({ onLogin }) {
     e.preventDefault()
     setError('')
 
+    if (name.trim().length < 2 || name.trim().length > 255) {
+      setError('Please enter a name between 2 and 255 characters.')
+      return
+    }
+    if (password.length < 6 || password.length > 72) {
+      setError('Password must be between 6 and 72 characters.')
+      return
+    }
+
     if (password !== confirmPassword) {
-      setError('Passwords do not match')
+      setError('Passwords do not match.')
       return
     }
 
@@ -29,7 +38,7 @@ function Signup({ onLogin }) {
       onLogin(data)
       navigate('/')
     } catch (err) {
-      setError(err.response?.data?.message || 'Signup failed. Please try again.')
+      setError(err.message || 'Signup failed. Please try again.')
     } finally {
       setLoading(false)
     }
@@ -90,6 +99,7 @@ function Signup({ onLogin }) {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   minLength="6"
+                  maxLength="72"
                 />
                 <span className="icon" onClick={() => setShowPassword(!showPassword)}>
                   <i className={`fa-regular fa-eye${showPassword ? '-slash' : ''}`}></i>
@@ -104,6 +114,7 @@ function Signup({ onLogin }) {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
+                  maxLength="72"
                 />
               </div>
             </div>
