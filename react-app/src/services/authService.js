@@ -1,8 +1,13 @@
 import axios from 'axios'
 
-// Relative path works both locally (vite proxies /api -> :5000) and on
-// Vercel (/api is rewritten to the api service). Never hardcode localhost.
-const API_URL = '/api/auth'
+// In local browser setups the frontend can run on a different port from the
+// Express server, so call the backend directly. Hosted builds use the /api
+// rewrite unless VITE_API_URL points at a separately hosted API.
+const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  (isLocalHost ? 'http://localhost:5000/api/auth' : '/api/auth')
+).replace(/\/+$/, '')
 
 function saveSession(data) {
   if (!data?.token || !data?.user) {
